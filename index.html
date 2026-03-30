@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía del Supermercado — Hígado Vital</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f3;
+    --forest: #1a3a2a;
+    --moss: #2d5a3d;
+    --sage: #6b8f71;
+    --leaf: #8ab87a;
+    --alert: #c0392b;
+    --amber: #d4894a;
+    --gold: #c9a84c;
+    --charcoal: #2c2c2c;
+    --mid: #555;
+    --light: #888;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--forest);
+    color: var(--cream);
+    padding: 80px 40px 60px;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 60px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--leaf);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    max-width: 680px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 520px;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 36px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(138,184,122,0.15);
+    border: 1px solid rgba(138,184,122,0.3);
+    color: var(--leaf);
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .hero-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .hero-deco {
+    position: absolute;
+    right: -60px;
+    top: -40px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,90,61,0.6) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 620px;
+  }
+
+  
+  /* ===== LABEL GUIDE SECTION ===== */
+  .label-guide-section { padding: 60px 0 20px; }
+  .label-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+  @media (max-width: 800px) { .label-container { flex-direction: column; } }
+  
+  .nutrition-label {
+    background: white;
+    border: 2px solid black;
+    padding: 16px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: black;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .nl-header h2 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 36px; font-weight: 900; line-height: 1; margin:0; }
+  .nl-header p { font-size: 16px; margin: 0 0 8px; font-weight:normal;}
+  .nl-divider-thick { border-top: 10px solid black; margin: 8px 0; }
+  .nl-divider-medium { border-top: 5px solid black; margin: 8px 0; }
+  .nl-divider-thin { border-top: 1px solid black; margin: 4px 0; }
+  
+  .nl-row { display: flex; justify-content: space-between; font-size: 14px; margin: 4px 0; padding: 2px 0; }
+  .nl-row.indent { padding-left: 16px; }
+  .nl-row strong { font-weight: 800; }
+  
+  .nl-ingredients { font-size: 12px; line-height: 1.4; margin-top: 12px; }
+  .nl-ingredients strong { font-weight: 700; }
+  
+  /* Pointers */
+  .nl-pointer {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: var(--alert);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: default;
+    box-shadow: 0 0 0 4px rgba(196, 69, 54, 0.3);
+    animation: pulse 2s infinite;
+    z-index: 5;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(196, 69, 54, 0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(196, 69, 54, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(196, 69, 54, 0); }
+  }
+  .nl-p1 { top: 70px; right: -14px; }
+  .nl-p2 { top: 215px; right: -14px; }
+  .nl-p3 { bottom: 20px; left: -14px; }
+  
+  .label-explanations { flex: 1; display: flex; flex-direction: column; gap: 20px; width: 100%; }
+  .exp-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(27,69,50,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    padding-left: 64px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  }
+  .exp-num {
+    position: absolute;
+    left: 20px; top: 24px;
+    width: 28px; height: 28px;
+    background: var(--alert);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 14px;
+  }
+  .exp-card h4 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--forest); margin-bottom: 8px; }
+  .exp-card p { font-size: 14px; color: var(--mid); line-height: 1.6; margin-bottom: 0; }
+
+  /* ===== SCANNER SECTION ===== */
+  .scanner-section {
+    padding: 60px 0 40px;
+  }
+  .scanner-box {
+    background: var(--warm-white);
+    border: 1px solid rgba(26,58,42,0.12);
+    border-radius: 20px;
+    padding: 32px;
+    margin-top: 32px;
+    box-shadow: 0 4px 30px rgba(26,58,42,0.06);
+  }
+  .scanner-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+  }
+  .scanner-input-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .scanner-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 18px;
+    border: 1.5px solid rgba(26,58,42,0.2);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--cream);
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .scanner-input:focus { border-color: var(--moss); }
+  .scanner-input::placeholder { color: var(--light); }
+  .scan-btn {
+    padding: 14px 28px;
+    background: var(--forest);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .scan-btn:hover { background: var(--moss); transform: translateY(-1px); }
+  .scan-btn:active { transform: translateY(0); }
+
+  #scan-result {
+    margin-top: 24px;
+    display: none;
+  }
+  .result-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chip {
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+  .chip-bad { background: #fde8e6; color: #c0392b; border: 1px solid #f5b7b1; }
+  .chip-ok { background: #e8f5e9; color: #1e7d2e; border: 1px solid #a8d5a2; }
+  .chip-warn { background: #fef9e7; color: #b7700d; border: 1px solid #f9e4a0; }
+  .result-verdict {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .verdict-danger { background: #fde8e6; color: #922b21; border-left: 4px solid #c0392b; }
+  .verdict-caution { background: #fef9e7; color: #7d6608; border-left: 4px solid #d4ac0d; }
+  .verdict-safe { background: #e8f5e9; color: #1e7d2e; border-left: 4px solid #27ae60; }
+
+  /* ===== CATEGORIES GRID ===== */
+  .categories-section { padding: 50px 0; }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .cat-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(26,58,42,0.1);
+    border-radius: 18px;
+    padding: 26px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--cat-color, var(--sage));
+    border-radius: 4px 0 0 4px;
+  }
+  .cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,58,42,0.1); border-color: rgba(26,58,42,0.2); }
+  .cat-card.active { border-color: var(--cat-color, var(--sage)); box-shadow: 0 8px 28px rgba(26,58,42,0.12); }
+  .cat-icon { font-size: 28px; margin-bottom: 12px; }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .cat-desc { font-size: 13px; color: var(--mid); line-height: 1.5; }
+  .cat-count {
+    position: absolute;
+    top: 18px; right: 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--light);
+    letter-spacing: 1px;
+  }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    display: none;
+    background: var(--warm-white);
+    border: 1px solid rgba(26,58,42,0.12);
+    border-radius: 20px;
+    padding: 36px;
+    margin-top: 28px;
+    box-shadow: 0 4px 30px rgba(26,58,42,0.07);
+    animation: slideDown 0.3s ease;
+  }
+  .detail-panel.open { display: block; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--forest);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ingredients-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .ingredient-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--cream);
+    transition: background 0.15s;
+  }
+  .ingredient-item:hover { background: rgba(26,58,42,0.04); }
+  .ing-badge {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    margin-top: 1px;
+  }
+  .ing-badge.danger { background: #fde8e6; }
+  .ing-badge.warn { background: #fef9e7; }
+  .ing-badge.ok { background: #e8f5e9; }
+  .ing-name {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+  .ing-aliases {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--light);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .ing-effect { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+  /* TIPS SECTION */
+  .tips-section { padding: 50px 0; }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .tip-card {
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 18px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tip-card::after {
+    content: attr(data-num);
+    position: absolute;
+    bottom: -14px; right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+  }
+  .tip-icon { font-size: 24px; margin-bottom: 14px; }
+  .tip-title { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 8px; color: var(--gold); }
+  .tip-text { font-size: 13px; line-height: 1.65; color: rgba(245,240,232,0.78); }
+
+  /* BONUS BANNER */
+  .bonus-banner {
+    margin: 20px 0 60px;
+    background: linear-gradient(135deg, var(--moss) 0%, var(--forest) 100%);
+    border-radius: 24px;
+    padding: 40px 44px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .bonus-banner::before {
+    content: '🌿';
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .bonus-tag {
+    background: var(--gold);
+    color: var(--forest);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .bonus-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 26px);
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .bonus-text { font-size: 14px; color: rgba(245,240,232,0.75); line-height: 1.65; max-width: 500px; }
+
+  /* PROGRESS BAR */
+  .knowledge-bar {
+    background: var(--warm-white);
+    border: 1px solid rgba(26,58,42,0.1);
+    border-radius: 16px;
+    padding: 22px 28px;
+    margin: 40px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .kb-label { font-size: 13px; color: var(--mid); flex-shrink: 0; }
+  .kb-track {
+    flex: 1;
+    min-width: 160px;
+    height: 8px;
+    background: rgba(26,58,42,0.1);
+    border-radius: 40px;
+    overflow: hidden;
+  }
+  .kb-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sage), var(--leaf));
+    border-radius: 40px;
+    transition: width 0.7s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .kb-score {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--moss);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--forest);
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  footer strong { color: var(--leaf); font-weight: 500; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px dashed rgba(26,58,42,0.15);
+    margin: 8px 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 60px 24px 50px; }
+    .bonus-banner { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-deco"></div>
+  <div class="container">
+    <p class="hero-tag">Guía del Supermercado</p>
+    <h1>Aprende a leer <em>etiquetas</em></h1>
+    <p class="hero-sub">y evita los "venenos" ocultos en el pasillo de comida sana.</p>
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Bono especial · Hígado Vital
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PROGRESS BAR -->
+  <div class="knowledge-bar">
+    <span class="kb-label">Tu nivel de consciencia alimentaria</span>
+    <div class="kb-track"><div class="kb-fill" id="kb-fill"></div></div>
+    <span class="kb-score" id="kb-score">0%</span>
+  </div>
+
+  
+  <!-- LABEL GUIDE SECTION -->
+  <section class="label-guide-section">
+    <p class="section-label">Fundamentos</p>
+    <h2 class="section-title">Anatomía de la "Comida Sana" Falsa</h2>
+    <p class="section-desc">Aquí te mostramos cómo la industria alimentaria disfraza sus productos. Presta atención a estos 3 puntos críticos antes de comprar.</p>
+    
+    <div class="label-container">
+      <!-- Diagrama -->
+      <div class="nutrition-label">
+        <div class="nl-pointer nl-p1">1</div>
+        <div class="nl-pointer nl-p2">2</div>
+        <div class="nl-pointer nl-p3">3</div>
+        
+        <div class="nl-header">
+          <h2>Información Nutricional</h2>
+          <p>Tamaño de la porción: 1 barrita (30g)<br/>Porciones por envase: 5</p>
+        </div>
+        <div class="nl-divider-thick"></div>
+        <div class="nl-row" style="font-size: 24px; font-weight: 800; border-bottom: none; align-items: flex-end;">
+          <span>Calorías</span><span style="font-size: 32px; line-height: 0.8;">120</span>
+        </div>
+        <div class="nl-divider-medium"></div>
+        <div class="nl-row" style="justify-content:flex-end; font-size:12px;"><strong>% Valor Diario*</strong></div>
+        <div class="nl-divider-thin"></div>
+        <div class="nl-row"><strong>Grasa Total</strong> 4g <span>5%</span></div>
+        <div class="nl-divider-thin"></div>
+        <div class="nl-row indent">Grasas Saturadas 2g <span>10%</span></div>
+        <div class="nl-divider-thin"></div>
+        <div class="nl-row indent">Grasas Trans 0.2g</div>
+        <div class="nl-divider-thick"></div>
+        <div class="nl-row"><strong>Sodio</strong> 110mg <span>5%</span></div>
+        <div class="nl-divider-thick"></div>
+        <div class="nl-row"><strong>Carbohidratos Totales</strong> 20g <span>7%</span></div>
+        <div class="nl-divider-thin"></div>
+        <div class="nl-row indent">Fibra Dietética 2g <span>7%</span></div>
+        <div class="nl-divider-thin"></div>
+        <div class="nl-row indent">Azúcares Totales 10g</div>
+        <div class="nl-divider-thin"></div>
+        <div class="nl-row indent" style="padding-left: 24px;">Incluye 8g Azúcares Añadidos <span>16%</span></div>
+        <div class="nl-divider-thick"></div>
+        <div class="nl-row"><strong>Proteína</strong> 2g</div>
+        <div class="nl-divider-thick"></div>
+        
+        <div class="nl-ingredients">
+          <strong>INGREDIENTES:</strong> Avena integral, <strong>jarabe de maíz de alta fructosa</strong>, aceite vegetal hidrogenado (palma), trozos de fruta deshidratada, <strong>dextrosa</strong>, glicerina, sal, <strong>saborizantes artificiales</strong>, benzoato de sodio.
+        </div>
+      </div>
+      
+      <!-- Explicaciones -->
+      <div class="label-explanations">
+        <div class="exp-card">
+          <div class="exp-num">1</div>
+          <h4>La trampa de la porción</h4>
+          <p>A menudo, el fabricante usa una porción minúscula (irreal) para que las calorías y azúcares se vean bajos. ¡Cuidado! Si te comes el paquete entero, debes multiplicar todos los valores.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-num">2</div>
+          <h4>Azúcares Añadidos Ocultos</h4>
+          <p>No te fijes solo en los "Carbohidratos". Revisa la línea de "Azúcares Añadidos". Si el porcentaje supera el 10% por una porción pequeña, es un producto altamente procesado y estresará tu hígado.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-num">3</div>
+          <h4>La Lista de Ingredientes (¡La verdad!)</h4>
+          <p>La tabla de calorías puede engañar, pero la lista de ingredientes <strong>nunca miente</strong> (y está ordenada de mayor a menor cantidad). Si contiene palabras como jarabe, fructosa, o aceites vegetales parcialmente hidrogenados, devuélvelo al estante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+
+  <!-- SCANNER -->
+
+  <section class="scanner-section">
+    <p class="section-label">Herramienta</p>
+    <h2 class="section-title">Escáner de ingredientes</h2>
+    <p class="section-desc">Pega la lista de ingredientes de cualquier producto y te diremos qué tan saludable (o peligroso) es.</p>
+
+    <div class="scanner-box">
+      <p class="scanner-label">Pega los ingredientes del producto</p>
+      <div class="scanner-input-row">
+        <input class="scanner-input" id="ing-input" type="text"
+          placeholder="Ej: azúcar, aceite de palma, fructosa, colorante E102..." />
+        <button class="scan-btn" onclick="scanIngredients()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Analizar
+        </button>
+      </div>
+      <div id="scan-result">
+        <p class="scanner-label" style="margin-top:0; margin-bottom:8px;">Ingredientes detectados</p>
+        <div class="result-chips" id="result-chips"></div>
+        <div class="result-verdict" id="result-verdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <p class="section-label">Categorías</p>
+    <h2 class="section-title">Los más peligrosos en cada sección</h2>
+    <p class="section-desc">Toca una categoría para ver qué ingredientes debes evitar — especialmente si cuidas tu hígado.</p>
+
+    <div class="categories-grid" id="cat-grid"></div>
+    <div class="detail-panel" id="detail-panel"></div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- TIPS -->
+  <section class="tips-section">
+    <p class="section-label">Consejos</p>
+    <h2 class="section-title">Reglas de oro en el supermercado</h2>
+    <div class="tips-grid" id="tips-grid"></div>
+  </section>
+
+  <!-- BONUS BANNER -->
+  <div class="bonus-banner">
+    <div class="bonus-content">
+      <span class="bonus-tag">🎁 Bono exclusivo</span>
+      <h3 class="bonus-title">Hígado Vital — Recetario de Alimentación</h3>
+      <p class="bonus-text">
+        Esta guía es el complemento perfecto del programa <strong style="color:var(--leaf)">Hígado Vital</strong>.
+        Saber leer etiquetas es el primer paso; el segundo es saber <em>qué comer</em> para restaurar y proteger tu hígado con recetas naturales y deliciosas.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Guía del Supermercado · Bono de Hígado Vital</strong><br/>
+  Información educativa. No reemplaza orientación médica profesional.
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const HARMFUL = {
+  "azúcar": { level: "danger", effect: "Sobrecarga el hígado con fructosa libre; principal causa de hígado graso." },
+  "fructosa": { level: "danger", effect: "Metabolizada casi exclusivamente en el hígado; en exceso provoca esteatosis." },
+  "jarabe de maíz": { level: "danger", effect: "Alta concentración de fructosa; devastador para la salud hepática." },
+  "jarabe de fructosa": { level: "danger", effect: "La forma más nociva de azúcar libre para el hígado." },
+  "aceite de palma": { level: "danger", effect: "Rico en grasas saturadas; favorece la inflamación hepática." },
+  "grasas trans": { level: "danger", effect: "Inflamación crónica y daño directo al tejido del hígado." },
+  "aceite vegetal hidrogenado": { level: "danger", effect: "Fuente oculta de grasas trans aunque diga '0% trans'." },
+  "glutamato monosódico": { level: "danger", effect: "Excitotoxina que sobrecarga el hígado en el proceso de detoxificación." },
+  "e621": { level: "danger", effect: "Código del glutamato monosódico." },
+  "aspartamo": { level: "warn", effect: "Edulcorante artificial asociado a alteraciones metabólicas." },
+  "sucralosa": { level: "warn", effect: "Modifica la microbiota intestinal, afectando el eje intestino-hígado." },
+  "sacarina": { level: "warn", effect: "Edulcorante artificial con posibles efectos sobre la glucosa." },
+  "colorante": { level: "warn", effect: "Los colorantes artificiales requieren detoxificación hepática." },
+  "e102": { level: "warn", effect: "Tartrazina: colorante sintético que sobrecarga el hígado." },
+  "e110": { level: "warn", effect: "Amarillo ocaso: asociado a hiperactividad y daño hepático en estudios animales." },
+  "benzoato": { level: "warn", effect: "Conservante que en combinación con vitamina C puede formar benceno." },
+  "nitrito": { level: "danger", effect: "Conservante en embutidos; precursor de nitrosaminas cancerígenas." },
+  "nitrato": { level: "warn", effect: "Presente en carnes procesadas; riesgo si se transforma en nitrito." },
+  "sorbato": { level: "warn", effect: "Conservante moderadamente procesado por el hígado." },
+  "almidón modificado": { level: "warn", effect: "Puede generar picos de glucosa; procesado enzimáticamente en el hígado." },
+  "dextrosa": { level: "warn", effect: "Azúcar simple de absorción rápida; nombre disfrazado del azúcar." },
+  "maltodextrina": { level: "warn", effect: "Índice glucémico muy alto; disfraza carbohidratos refinados." },
+  "aceite de girasol": { level: "warn", effect: "Rico en omega-6; en exceso promueve inflamación sistémica." },
+  "aceite de soja": { level: "warn", effect: "Alta proporción de omega-6; proinflamatorio si se consume en exceso." },
+  "lecitina de soja": { level: "ok", effect: "Generalmente segura; podría ser transgénica según el origen." },
+  "stevia": { level: "ok", effect: "Edulcorante natural con bajo impacto metabólico." },
+  "sal": { level: "ok", effect: "Segura en cantidades moderadas; en exceso afecta la presión arterial." },
+};
+
+const CATEGORIES = [
+  {
+    id: "cereals",
+    name: "Cereales y granolas",
+    icon: "🌾",
+    color: "#c9a84c",
+    desc: "Los más 'saludables' suelen ser los más cargados de azúcar.",
+    ingredients: [
+      { name: "Azúcar / Dextrosa / Maltosa", aliases: "azúcar, dextrosa, maltosa, miel, panela", level: "danger",
+        effect: "Hasta 12 cucharaditas por porción. Provoca picos de insulina y acumula grasa en el hígado." },
+      { name: "Aceite de palma", aliases: "aceite de palma, palmiste", level: "danger",
+        effect: "Usado para dar textura crujiente. Alta saturación que promueve inflamación." },
+      { name: "Jarabe de maíz de alta fructosa", aliases: "JMAF, jarabe de maíz, corn syrup", level: "danger",
+        effect: "Edulcorante barato y altamente procesado. Primer enemigo del hígado." },
+      { name: "Colorantes artificiales", aliases: "E102, E110, E129, E133", level: "warn",
+        effect: "Dan colores vibrantes a las hojuelas. Requieren detox hepática." },
+      { name: "Conservantes", aliases: "BHT, BHA, tocoferol sintético", level: "warn",
+        effect: "Extienden la vida útil pero sobrecargan las vías de detoxificación." },
+    ]
+  },
+  {
+    id: "drinks",
+    name: "Jugos y bebidas",
+    icon: "🧃",
+    color: "#e07b39",
+    desc: "Aunque digan '100% natural', suelen esconder azúcar libre peligrosa.",
+    ingredients: [
+      { name: "Jugo concentrado de fruta", aliases: "concentrado de manzana, pera, uva", level: "danger",
+        effect: "Fructosa libre sin fibra. El hígado lo procesa igual que el azúcar industrial." },
+      { name: "Jarabe de fructosa", aliases: "sirope de fructosa, fructose syrup", level: "danger",
+        effect: "El más dañino para el hígado entre todos los azúcares líquidos." },
+      { name: "Sucralosa / Aspartamo", aliases: "splenda, equal, nutrasweet", level: "warn",
+        effect: "Alteran la microbiota intestinal y el eje intestino-hígado." },
+      { name: "Ácido cítrico + Benzoato", aliases: "E330 + E211", level: "warn",
+        effect: "Combinación potencialmente generadora de benceno ante calor o luz." },
+    ]
+  },
+  {
+    id: "yogurt",
+    name: "Yogures y lácteos",
+    icon: "🥛",
+    color: "#6b8f71",
+    desc: "Los yogures 'light' y 'sin grasa' compensan el sabor con azúcar y aditivos.",
+    ingredients: [
+      { name: "Azúcar / Fructosa añadida", aliases: "azúcar, miel, agave, fructosa", level: "danger",
+        effect: "Los yogures de frutas pueden tener más azúcar que un dulce." },
+      { name: "Almidón modificado", aliases: "fécula modificada, E1442", level: "warn",
+        effect: "Espesante de alto índice glucémico que imita la textura cremosa." },
+      { name: "Carragenina", aliases: "carrageenan, E407", level: "warn",
+        effect: "Espesante que puede provocar inflamación intestinal según estudios recientes." },
+      { name: "Saborizantes artificiales", aliases: "aroma artificial, flavor", level: "warn",
+        effect: "Mezcla de compuestos químicos que deben ser procesados por el hígado." },
+    ]
+  },
+  {
+    id: "snacks",
+    name: "Snacks y barritas",
+    icon: "🍫",
+    color: "#c0392b",
+    desc: "Las 'barritas energéticas' y snacks fit son campeones del etiquetado engañoso.",
+    ingredients: [
+      { name: "Aceite vegetal hidrogenado", aliases: "grasa vegetal parcialmente hidrogenada", level: "danger",
+        effect: "Grasas trans ocultas. Declaradas en '0 g trans' si están bajo el umbral legal." },
+      { name: "Glutamato monosódico", aliases: "MSG, E621, levadura autolítica, extracto de levadura", level: "danger",
+        effect: "Amplificador de sabor que crea adicción y sobrecarga el sistema detox hepático." },
+      { name: "Jarabe de glucosa-fructosa", aliases: "isoglucosa, HFCS", level: "danger",
+        effect: "Azúcar industrial; en snacks se usa para dar textura y sabor adictivo." },
+      { name: "Dióxido de titanio", aliases: "E171", level: "warn",
+        effect: "Colorante blanco potencialmente genotóxico según la EFSA." },
+      { name: "Maltitol / Sorbitol", aliases: "polialcohol, maltitol syrup", level: "warn",
+        effect: "Edulcorantes con efecto laxante y que aún tienen impacto glucémico." },
+    ]
+  },
+  {
+    id: "sauces",
+    name: "Salsas y aderezos",
+    icon: "🥫",
+    color: "#2d5a3d",
+    desc: "Una cuchara de salsa puede esconder tanta azúcar como un caramelo.",
+    ingredients: [
+      { name: "Azúcar / Fructosa / JMAF", aliases: "azúcar, fructosa, corn syrup", level: "danger",
+        effect: "Las salsas de tomate, kétchup y teriyaki son bombas de azúcar disfrazadas." },
+      { name: "Aceite de soja / girasol refinado", aliases: "aceite vegetal, aceite de canola", level: "warn",
+        effect: "Altamente omega-6, proinflamatorio. Aparece en casi todos los aderezos." },
+      { name: "Glutamato + Guanilato + Inosinato", aliases: "E621, E627, E631", level: "danger",
+        effect: "Trío de potenciadores del sabor que crean adicción química al producto." },
+      { name: "Benzoato de sodio", aliases: "E211, sodium benzoate", level: "warn",
+        effect: "Conservante que en combinación con ácido ascórbico puede formar benceno." },
+    ]
+  },
+  {
+    id: "meats",
+    name: "Carnes procesadas",
+    icon: "🥩",
+    color: "#922b21",
+    desc: "Fiambres, embutidos y carnes empacadas: los más cargados de conservantes.",
+    ingredients: [
+      { name: "Nitrito de sodio", aliases: "E250, nitrito, curing salt", level: "danger",
+        effect: "Conservante que en combinación con aminas forma nitrosaminas cancerígenas." },
+      { name: "Nitrato de sodio", aliases: "E251, potassium nitrate", level: "warn",
+        effect: "Precursor del nitrito; mismo riesgo potencial en carnes curadas." },
+      { name: "Fosfatos", aliases: "E450, E451, E452, polifosfatos", level: "warn",
+        effect: "Mejoran la textura y retención de agua pero alteran el equilibrio mineral." },
+      { name: "Carragenina", aliases: "E407, carrageenan", level: "warn",
+        effect: "Aglutinante en jamones y embutidos; posible promotor de inflamación intestinal." },
+    ]
+  }
+];
+
+const TIPS = [
+  { icon: "🔍", title: "Lee siempre la lista de ingredientes", text: "Está ordenada de mayor a menor cantidad. Si el azúcar o la grasa están entre los tres primeros, no es tan saludable como parece.", num: "01" },
+  { icon: "⚠️", title: "El etiquetado nutricional miente por porción", text: "El fabricante fija el tamaño de porción para que los números parezcan bajos. Siempre calcula por 100 g.", num: "02" },
+  { icon: "🧪", title: "Desconfía de las listas larguísimas", text: "Un alimento real tiene pocos ingredientes. Si la lista tiene 20+ ítems con códigos E-, es ultra-procesado.", num: "03" },
+  { icon: "🌿", title: "Elige ingredientes que puedas pronunciar", text: "Si no sabes qué es, tu hígado tampoco sabe cómo procesarlo de forma eficiente.", num: "04" },
+  { icon: "📋", title: "Busca los alias del azúcar", text: "Dextrosa, maltosa, jarabe, sirope, miel, mosto, concentrado de fruta... son más de 50 nombres. Todos sobrecargan el hígado.", num: "05" },
+  { icon: "💚", title: "Prioriza los perimetros del supermercado", text: "Frutas, verduras, carnes y lácteos frescos están en el borde. El centro está lleno de productos ultra-procesados.", num: "06" },
+];
+
+// ─── RENDER TIPS ───────────────────────────────────────
+const tipsGrid = document.getElementById('tips-grid');
+TIPS.forEach(t => {
+  const d = document.createElement('div');
+  d.className = 'tip-card';
+  d.setAttribute('data-num', t.num);
+  d.innerHTML = `<div class="tip-icon">${t.icon}</div><div class="tip-title">${t.title}</div><p class="tip-text">${t.text}</p>`;
+  tipsGrid.appendChild(d);
+});
+
+// ─── RENDER CATEGORIES ─────────────────────────────────
+let openCat = null;
+let viewedCats = new Set();
+
+const catGrid = document.getElementById('cat-grid');
+const detailPanel = document.getElementById('detail-panel');
+
+CATEGORIES.forEach(cat => {
+  const card = document.createElement('div');
+  card.className = 'cat-card';
+  card.style.setProperty('--cat-color', cat.color);
+  card.setAttribute('data-id', cat.id);
+  card.innerHTML = `
+    <span class="cat-count">${cat.ingredients.length} ingredientes</span>
+    <div class="cat-icon">${cat.icon}</div>
+    <div class="cat-name">${cat.name}</div>
+    <p class="cat-desc">${cat.desc}</p>`;
+  card.addEventListener('click', () => openCategory(cat, card));
+  catGrid.appendChild(card);
+});
+
+function openCategory(cat, card) {
+  if (openCat === cat.id) {
+    detailPanel.classList.remove('open');
+    card.classList.remove('active');
+    openCat = null;
+    return;
+  }
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+  openCat = cat.id;
+  viewedCats.add(cat.id);
+  updateProgress();
+
+  const items = cat.ingredients.map(ing => {
+    const badge = ing.level === 'danger' ? '⛔' : ing.level === 'warn' ? '⚠️' : '✅';
+    const cls = ing.level;
+    return `<li class="ingredient-item">
+      <div class="ing-badge ${cls}">${badge}</div>
+      <div>
+        <div class="ing-name">${ing.name}</div>
+        <div class="ing-aliases">${ing.aliases}</div>
+        <div class="ing-effect">${ing.effect}</div>
+      </div>
+    </li>`;
+  }).join('');
+
+  detailPanel.innerHTML = `
+    <div class="detail-title">${cat.icon} ${cat.name} — Ingredientes a evitar</div>
+    <ul class="ingredients-list">${items}</ul>`;
+  detailPanel.classList.add('open');
+  detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ─── SCANNER ───────────────────────────────────────────
+function scanIngredients() {
+  const input = document.getElementById('ing-input').value.toLowerCase();
+  if (!input.trim()) return;
+
+  const chips = document.getElementById('result-chips');
+  const verdict = document.getElementById('result-verdict');
+  const result = document.getElementById('scan-result');
+
+  chips.innerHTML = '';
+  verdict.innerHTML = '';
+
+  let dangerCount = 0, warnCount = 0;
+  const found = [];
+
+  Object.entries(HARMFUL).forEach(([key, data]) => {
+    if (input.includes(key)) {
+      found.push({ key, ...data });
+      if (data.level === 'danger') dangerCount++;
+      else if (data.level === 'warn') warnCount++;
+    }
+  });
+
+  if (found.length === 0) {
+    chips.innerHTML = '<span class="chip chip-ok">✅ Sin ingredientes problemáticos detectados</span>';
+    verdict.className = 'result-verdict verdict-safe';
+    verdict.textContent = 'No encontramos ingredientes problemáticos en esta lista. Recuerda que esta herramienta es educativa y no analiza todos los aditivos existentes.';
+  } else {
+    found.forEach(f => {
+      const s = document.createElement('span');
+      s.className = `chip chip-${f.level === 'danger' ? 'bad' : f.level === 'warn' ? 'warn' : 'ok'}`;
+      s.textContent = (f.level === 'danger' ? '⛔ ' : '⚠️ ') + f.key;
+      s.title = f.effect;
+      chips.appendChild(s);
+    });
+
+    if (dangerCount > 0) {
+      verdict.className = 'result-verdict verdict-danger';
+      verdict.innerHTML = `<strong>⛔ Producto altamente procesado.</strong> Detectamos ${dangerCount} ingrediente(s) peligroso(s) para la salud hepática. ${found.find(f=>f.level==='danger')?.effect || ''} Evita este producto o consúmelo excepcionalmente.`;
+    } else {
+      verdict.className = 'result-verdict verdict-caution';
+      verdict.innerHTML = `<strong>⚠️ Consumo ocasional.</strong> No encontramos ingredientes críticos, pero sí ${warnCount} aditivo(s) que en exceso pueden afectar tu hígado. Consume con moderación.`;
+    }
+  }
+
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  updateProgress();
+}
+
+// ─── PROGRESS ──────────────────────────────────────────
+function updateProgress() {
+  const scanned = document.getElementById('scan-result').style.display !== 'none' ? 1 : 0;
+  const cats = viewedCats.size;
+  const pct = Math.min(100, Math.round((scanned * 20 + cats * 13.3)));
+  document.getElementById('kb-fill').style.width = pct + '%';
+  document.getElementById('kb-score').textContent = pct + '%';
+}
+
+// Enter key on scanner
+document.getElementById('ing-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') scanIngredients();
+});
+</script>
+</body>
+</html>
